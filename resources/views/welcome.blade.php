@@ -73,6 +73,7 @@
             0% {
                 transform: translate(0%, 0%) rotate(0deg);
             }
+
             100% {
                 transform: translate(3%, 3%) rotate(2deg);
             }
@@ -266,9 +267,11 @@
                 min-width: 70px;
                 padding: 0.8rem 0.5rem;
             }
+
             .time-number {
                 font-size: 1.8rem;
             }
+
             .timer-title {
                 font-size: 1.4rem;
             }
@@ -318,7 +321,6 @@
             overflow: hidden;
             box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
             transition: all 0.4s ease;
-            backdrop-filter: blur(2px);
         }
 
         .swiper-slide:hover {
@@ -329,12 +331,18 @@
         .product-img {
             width: 100%;
             height: 320px;
-            object-fit: cover;
-            transition: transform 0.5s;
+            overflow: hidden;
         }
 
-        .swiper-slide:hover .product-img {
-            transform: scale(1.02);
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .swiper-slide:hover .product-img img {
+            transform: scale(1.05);
         }
 
         .product-card-body {
@@ -355,6 +363,7 @@
             font-weight: 700;
             letter-spacing: 0.5px;
             font-size: 1.2rem;
+            margin: 0.5rem 0;
         }
 
         .original-price {
@@ -477,17 +486,37 @@
             transform: scale(1.05);
         }
 
+        .btn-order {
+            background: #2C2C3A;
+            border-radius: 40px;
+            padding: 0.7rem 1.8rem;
+            font-weight: 600;
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.2s;
+        }
+
+        .btn-order:hover {
+            background: #D4AF37;
+            color: #1e1e2a;
+            transform: translateY(-2px);
+        }
+
         @media (max-width: 768px) {
             .hero-content-modern h1 {
                 font-size: 2.8rem;
             }
+
             .btn-outline-light-custom {
                 margin-left: 0;
                 margin-top: 1rem;
             }
+
             .hero-desc {
                 font-size: 1rem;
             }
+
             .section-header h2 {
                 font-size: 2rem;
             }
@@ -499,16 +528,47 @@
 
     <!-- Hero Section - Glamorous & Different -->
     <div class="hero-gorgeous">
-        <div class="hero-content-modern" data-aos="fade-up" data-aos-duration="1200">
-            <span class="hero-badge"><i class="fas fa-gem me-2"></i> ২০২৫ থেকে · কিউরেটেড বিলাসিতা</span>
-            <h1>Choose Different</h1>
-            <p class="hero-desc">যেখানে স্বকীয়তা মিলিত হয় নিরবধি নকশার সাথে — আবিষ্কার করুন সেইসব পণ্য যা আপনার ভাষায় কথা বলে।</p>
-            <div class="mt-4">
-                <a href="#products" class="btn btn-gold me-2 me-md-3"><i class="fas fa-magic me-2"></i>পণ্য দেখুন</a>
-                <a href="#contactForm" class="btn-outline-light-custom btn"><i class="fas fa-pen-fancy me-2"></i>অর্ডার করুন</a>
-            </div>
-            <div class="mt-5">
-                <i class="fas fa-chevron-down text-light opacity-50" style="font-size: 1.8rem;"></i>
+        <div class="container">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:50px; flex-wrap:wrap; min-height:100vh;">
+
+                <!-- Left Content -->
+                <div class="hero-content-modern" data-aos="fade-up" data-aos-duration="1200" style="flex:1; min-width:300px;">
+                    <span class="hero-badge">
+                        <i class="fas fa-gem me-2"></i> ২০২৫ থেকে · কিউরেটেড বিলাসিতা
+                    </span>
+
+                    <h1>Choose Different</h1>
+
+                    <p class="hero-desc">
+                        যেখানে স্বকীয়তা মিলিত হয় নিরবধি নকশার সাথে — আবিষ্কার করুন সেইসব পণ্য যা আপনার ভাষায় কথা বলে।
+                    </p>
+
+                    <div class="mt-4">
+                        <a href="#products" class="btn btn-gold me-2 me-md-3">
+                            <i class="fas fa-magic me-2"></i>পণ্য দেখুন
+                        </a>
+
+                        <a href="#contactForm" class="btn-outline-light-custom btn">
+                            <i class="fas fa-pen-fancy me-2"></i>অর্ডার করুন
+                        </a>
+                    </div>
+
+                    <div class="mt-5">
+                        <i class="fas fa-chevron-down text-light opacity-50" style="font-size:1.8rem;"></i>
+                    </div>
+                </div>
+
+                <!-- Right Logo -->
+                <div style="flex:1; min-width:300px; text-align:center;" data-aos="zoom-in" data-aos-duration="1500">
+                    @if(file_exists(public_path('logo.jpg')))
+                        <img src="{{ asset('logo.jpg') }}" alt="Choose Different Logo" style="max-width:450px; width:100%; height:auto; border-radius:20px; filter:drop-shadow(0 0 30px rgba(255,215,0,0.4));">
+                    @else
+                        <div style="width:100%; max-width:400px; height:300px; background:linear-gradient(135deg,#D4AF37,#F7E05E); border-radius:20px; display:flex; align-items:center; justify-content:center; margin:0 auto;">
+                            <i class="fas fa-gem fa-5x" style="color:#1e1e2a;"></i>
+                        </div>
+                    @endif
+                </div>
+
             </div>
         </div>
     </div>
@@ -521,7 +581,7 @@
             </div>
             <h2 class="timer-title">⏳ ডিসকাউন্ট পেতে বাকি সময়</h2>
             <p class="timer-subtitle" id="timerSubtitle"><strong class="text-warning">২০% ছাড়</strong> পেতে এখনই অর্ডার করুন — সময় শেষ হলে অফার শেষ হয়ে যাবে।</p>
-            
+
             <!-- কাউন্টডাউন ডিসপ্লে -->
             <div class="countdown-wrapper" id="countdownContainer">
                 <div class="time-card">
@@ -548,7 +608,7 @@
         </div>
     </div>
 
-    <!-- Featured Products Carousel (Gorgeous swiper with dynamic discount calculation) -->
+    <!-- Featured Products Carousel -->
     <div class="container mt-5 pt-4" id="products">
         <div class="section-header" data-aos="fade-up">
             <h2>স্বাক্ষর সংগ্রহ</h2>
@@ -668,7 +728,7 @@
                 <div class="col-md-3">
                     <h5 class="fw-semibold">সংযোগ করুন</h5>
                     <div class="d-flex justify-content-center justify-content-md-start mt-2">
-                        <a href="https://www.facebook.com/profile.php?id=61586137247569&rdid=3FifsvpM7OT0kJye&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1bEfSfJJzR%2F#" target="_blank" class="social-icon-gold me-2">
+                        <a href="https://www.facebook.com/profile.php?id=61586137247569" target="_blank" class="social-icon-gold me-2">
                             <i class="fab fa-facebook-f"></i>
                         </a>
                         <a href="https://www.facebook.com/messages/t/61586137247569" target="_blank" class="social-icon-gold">
@@ -705,13 +765,17 @@
             offset: 80
         });
 
-        // Product Data (Original Prices in USD)
+        // Product Data with dynamic image URLs (using asset() helper in JS via Laravel)
         const products = [
-            { name: "অনিক্স ক্রোনোগ্রাফ", originalPrice: 236, icon: "fas fa-watch", bgColor: "#e9e1d4", iconColor: "#a58254" },
-            { name: "সাফিয়ানো লেদার টোট", originalPrice: 344, icon: "fas fa-bag-shopping", bgColor: "#f2e3cf", iconColor: "#bc8f5a" },
-            { name: "অপটিক ফ্রেম 'একলিপস'", originalPrice: 199, icon: "fas fa-glasses", bgColor: "#dad1c2", iconColor: "#c2a156" },
-            { name: "ভেলভেট স্টেটমেন্ট পিলো", originalPrice: 111, icon: "fas fa-couch", bgColor: "#e7dfd1", iconColor: "#b4813a" },
-            { name: "টুইস্ট গোল্ড রিং", originalPrice: 263, icon: "fas fa-ring", bgColor: "#f1eadf", iconColor: "#b17e48" }
+            { name: "প্রিমিয়াম কালেকশন ১", image: "{{ asset('1.jpg') }}" },
+            { name: "প্রিমিয়াম কালেকশন ২", image: "{{ asset('2.jpg') }}" },
+            { name: "প্রিমিয়াম কালেকশন ৩", image: "{{ asset('3.jpg') }}" },
+            { name: "প্রিমিয়াম কালেকশন ৪", image: "{{ asset('4.jpg') }}" },
+            { name: "প্রিমিয়াম কালেকশন ৫", image: "{{ asset('5.jpg') }}" },
+            { name: "প্রিমিয়াম কালেকশন ৬", image: "{{ asset('6.jpg') }}" },
+            { name: "প্রিমিয়াম কালেকশন ৭", image: "{{ asset('7.jpg') }}" },
+            { name: "প্রিমিয়াম কালেকশন ৮", image: "{{ asset('8.jpg') }}" },
+            { name: "প্রিমিয়াম কালেকশন ৯", image: "{{ asset('9.jpg') }}" }
         ];
 
         const DISCOUNT_PERCENT = 20;
@@ -725,42 +789,38 @@
             targetTime = new Date(now.getTime() + 24 * 60 * 60 * 1000);
         }
 
-        // Calculate discounted price
-        function getDiscountedPrice(originalPrice) {
-            return Math.round(originalPrice * (1 - DISCOUNT_PERCENT / 100));
-        }
-
         // Render products based on discount status
         function renderProducts() {
             const wrapper = document.getElementById('productSwiperWrapper');
             if (!wrapper) return;
-            
+
             wrapper.innerHTML = '';
-            
+
             products.forEach(product => {
-                const finalPrice = isDiscountActive ? getDiscountedPrice(product.originalPrice) : product.originalPrice;
-                const originalPriceDisplay = isDiscountActive ? `<span class="original-price">$${product.originalPrice}</span>` : '';
-                const discountBadge = isDiscountActive ? `<span class="discount-badge-small">-${DISCOUNT_PERCENT}%</span>` : '';
-                
                 const slide = document.createElement('div');
                 slide.className = 'swiper-slide';
+                
+                // Check if image exists, if not show a placeholder
+                const imageHtml = product.image && product.image !== '{{ asset('') }}' ? 
+                    `<img src="${product.image}" alt="${product.name}" onerror="this.src='https://placehold.co/600x400?text=No+Image'">` :
+                    `<div style="width:100%;height:320px;background:linear-gradient(135deg,#e9e1d4,#d4c5b0);display:flex;align-items:center;justify-content:center;"><i class="fas fa-image fa-4x" style="color:#a58254;"></i></div>`;
+                
                 slide.innerHTML = `
-                    <div class="product-img" style="background: ${product.bgColor}; display: flex; align-items: center; justify-content: center; font-size: 3rem; color: ${product.iconColor};">
-                        <i class="${product.icon}"></i>
+                    <div class="product-img">
+                        ${imageHtml}
                     </div>
-                    <div class="product-card-body">
+                    <div class="product-card-body text-center">
                         <h5>${product.name}</h5>
-                        <p class="text-muted small">${isDiscountActive ? 'সীমিত সময়ের ছাড়' : 'মূল্য'}</p>
-                        <div class="price-tag">
-                            ${originalPriceDisplay}
-                            <strong>$${finalPrice}</strong>
-                            ${discountBadge}
+                        <div class="mt-3">
+                            <a href="#contactForm" class="btn-order">
+                                <i class="fas fa-shopping-cart me-2"></i>অর্ডার করুন
+                            </a>
                         </div>
                     </div>
                 `;
                 wrapper.appendChild(slide);
             });
-            
+
             // Reinitialize swiper if it exists
             if (swiperInstance) {
                 swiperInstance.update();
@@ -772,22 +832,20 @@
             if (!targetTime) {
                 initTargetTime();
             }
-            
+
             const current = new Date();
             const difference = targetTime - current;
-            
+
             if (difference <= 0) {
                 // Timer expired - DISCOUNT OFF
                 if (isDiscountActive === true) {
                     isDiscountActive = false;
-                    renderProducts();
-                    
                     // Update UI elements to show discount ended
                     const discountBadge = document.getElementById('discountBadge');
                     const timerSubtitle = document.getElementById('timerSubtitle');
                     const offerCode = document.getElementById('offerCode');
                     const timerFooterMsg = document.getElementById('timerFooterMsg');
-                    
+
                     if (discountBadge) {
                         discountBadge.innerHTML = '<i class="fas fa-clock me-2"></i> অফার শেষ হয়েছে';
                         discountBadge.style.background = 'linear-gradient(105deg, #6c757d, #495057)';
@@ -803,7 +861,7 @@
                         timerFooterMsg.innerHTML = '<i class="fas fa-info-circle me-1"></i> ২৪ ঘন্টা শেষ — আগামী অফার শীঘ্রই আসছে।';
                     }
                 }
-                
+
                 // Display zeros on timer
                 document.getElementById('days').innerText = '০০';
                 document.getElementById('hours').innerText = '০০';
@@ -811,12 +869,10 @@
                 document.getElementById('seconds').innerText = '০০';
                 return;
             }
-            
-            // Discount is active
+
+            // Discount is active - update UI if it was inactive before
             if (isDiscountActive === false) {
                 isDiscountActive = true;
-                renderProducts();
-                // Reset UI if needed (but target time is still valid)
                 const discountBadge = document.getElementById('discountBadge');
                 if (discountBadge && discountBadge.innerHTML.includes('অফার শেষ')) {
                     discountBadge.innerHTML = '<i class="fas fa-tag me-2"></i> সীমিত সময়ের অফার · ২০% ছাড়';
@@ -836,13 +892,13 @@
                     timerFooterMsg.innerHTML = '<i class="fas fa-stopwatch me-1"></i> ২৪ ঘন্টার কাউন্টডাউন শুরু হয়েছে — এখনই সুযোগ নিন।';
                 }
             }
-            
+
             // Calculate time remaining
             const days = Math.floor(difference / (1000 * 60 * 60 * 24));
             const hours = Math.floor((difference % (86400000)) / (3600000));
             const minutes = Math.floor((difference % 3600000) / 60000);
             const seconds = Math.floor((difference % 60000) / 1000);
-            
+
             document.getElementById('days').innerText = days.toString().padStart(2, '0');
             document.getElementById('hours').innerText = hours.toString().padStart(2, '0');
             document.getElementById('minutes').innerText = minutes.toString().padStart(2, '0');
@@ -878,19 +934,26 @@
                     prevEl: ".swiper-button-prev",
                 },
                 breakpoints: {
-                    640: { slidesPerView: 2 },
-                    1024: { slidesPerView: 3, spaceBetween: 30 }
+                    640: {
+                        slidesPerView: 2
+                    },
+                    1024: {
+                        slidesPerView: 3,
+                        spaceBetween: 30
+                    }
                 }
             });
         }
 
         // Start everything
         initCountdown();
-        
+
         // Wait for DOM to fully load for Swiper
         setTimeout(() => {
-            initSwiper();
-        }, 100);
+            if (typeof Swiper !== 'undefined') {
+                initSwiper();
+            }
+        }, 200);
 
         // Go to top button
         const goTopBtn = document.getElementById('goTopBtn');
@@ -904,7 +967,10 @@
             }
         });
         goTopBtn.addEventListener('click', function() {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
         });
 
         // Hover effect for footer links 
